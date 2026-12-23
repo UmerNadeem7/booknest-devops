@@ -9,12 +9,12 @@ pipeline {
         }
         stage('Docker Build and Push') {
             steps {
-                sh 'docker build -t YOUR_DOCKERHUB_USERNAME/booknest-frontend:latest ./frontend'
-                sh 'docker build -t YOUR_DOCKERHUB_USERNAME/booknest-backend:latest ./backend'
-                sh 'docker build -t YOUR_DOCKERHUB_USERNAME/booknest-database:latest ./database'
-                sh 'docker push YOUR_DOCKERHUB_USERNAME/booknest-frontend:latest'
-                sh 'docker push YOUR_DOCKERHUB_USERNAME/booknest-backend:latest'
-                sh 'docker push YOUR_DOCKERHUB_USERNAME/booknest-database:latest'
+                sh 'docker build -t umernadeem17/booknest-frontend:latest ./frontend'
+                sh 'docker build -t umernadeem17/booknest-backend:latest ./backend'
+                sh 'docker build -t umernadeem17/booknest-database:latest ./database'
+                sh 'docker push umernadeem17/booknest-frontend:latest'
+                sh 'docker push umernadeem17/booknest-backend:latest'
+                sh 'docker push umernadeem17/booknest-database:latest'
             }
         }
         stage('Deploy to Kubernetes') {

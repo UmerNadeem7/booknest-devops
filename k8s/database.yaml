@@ -24,7 +24,8 @@ spec:
     spec:
       containers:
         - name: database
-          image: YOUR_DOCKERHUB_USERNAME/booknest-database:latest
+          image: umernadeem17/booknest-database:latest
+          imagePullPolicy: IfNotPresent
           ports:
             - containerPort: 5432
           env:
