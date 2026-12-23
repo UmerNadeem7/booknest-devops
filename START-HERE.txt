@@ -1,0 +1,24 @@
+BOOKNEST - START HERE (do in this exact order)
+
+BEFORE ANYTHING - replace these placeholders:
+  YOUR NAME, YOUR REG NO, YOUR SECTION  (README + report)
+  YOUR_DOCKERHUB_USERNAME               (k8s/*.yaml + Jenkinsfile)
+
+1. Start Docker Desktop.
+2. In the BookNest folder run:  docker compose up --build
+3. Open http://localhost:8082 and check books are showing.
+   Screenshot 01 (docker compose ps), 02 (homepage), 03 (add a book).
+4. Create GitHub repo, push this folder, add secrets
+   DOCKERHUB_USERNAME and DOCKERHUB_TOKEN, push to main.
+   Screenshot 04 (4 pipeline stages green), 05 (Docker Hub 3 images).
+5. Enable Kubernetes in Docker Desktop, then:
+     kubectl apply -f k8s/
+     kubectl get pods -n booknest
+     kubectl get svc -n booknest
+     kubectl port-forward -n booknest svc/frontend 30082:80
+   Open http://localhost:30082
+   Screenshot 06 (pods), 07 (services), 08 (Kubernetes app).
+6. With Compose app running:  python selenium/test_booknest.py
+   Screenshot 09 (4 tests passed).
+7. Paste screenshots into report placeholders, export PDF,
+   zip the folder and name the zip with your Reg. No.
